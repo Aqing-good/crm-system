@@ -1,0 +1,40 @@
+### 1. 注册管理员账号
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456",
+  "realName": "张总",
+  "role": "top_leader"
+}
+
+### 2. 用刚才的账号登录
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+### 注册销售员
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "sales1",
+  "password": "123456",
+  "realName": "销售小李",
+  "role": "sales"
+}
+
+### 注册部门领导
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "dept1",
+  "password": "123456",
+  "realName": "部门经理老王",
+  "role": "dept_leader"
+}
