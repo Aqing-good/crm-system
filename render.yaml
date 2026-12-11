@@ -5,7 +5,7 @@ services:
     region: singapore
     plan: free
     rootDir: server
-    buildCommand: npm install && npm run build
+    buildCommand: npm run render-build
     startCommand: npm run start:prod
     envVars:
       - key: DATABASE_URL
