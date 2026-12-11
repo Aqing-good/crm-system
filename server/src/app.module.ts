@@ -16,18 +16,21 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     TypeOrmModule.forFeature([User, Lead, Opportunity, FollowUp]),
     AuthModule, 
     LeadsModule,
-    TypeOrmModule.forRootAsync({
+        TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
+        url: config.get('DATABASE_URL'), // ⚠️ 优先使用云端数据库连接串
         host: config.get('DB_HOST'),
         port: config.get<number>('DB_PORT'),
         username: config.get('DB_USERNAME'),
         password: config.get('DB_PASSWORD'),
         database: config.get('DB_NAME'),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: true, 
+        ssl: config.get('DATABASE_URL') ? { rejectUnauthorized: false } : false, // ⚠️ 云端数据库需要 SSL
       }),
+   
     }),
     TypeOrmModule.forFeature([User, Lead, Opportunity, FollowUp]), // ← 改这里
   ],
