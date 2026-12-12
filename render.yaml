@@ -9,7 +9,7 @@ services:
     startCommand: npm run start:prod
     envVars:
       - key: DATABASE_URL
-        sync: false
+        velue:postgresql://crm_db_bkrd_user:MiT9ONNgxowMgQgO8GA4Byu3lg70Xwbv@dpg-dcei7g59fdbs73f78s7g-a/crm_db_bkrd_userd
       - key: JWT_SECRET
         generateValue: true
       - key: NODE_ENV
