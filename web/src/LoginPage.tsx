@@ -9,7 +9,7 @@ const Login = ({ onLoginSuccess }: { onLoginSuccess: () => void }) => {
   const onFinish = async (values: any) => {
     setLoading(true);
     try {
-      await request.post('/auth/login', values);
+      const response = await request.post('/auth/login', values);
       const { access_token, user } = response.data;
       
       localStorage.setItem('token', access_token);
