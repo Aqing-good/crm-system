@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Form, Input, Button, Card, message } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
-import axios from 'axios';
+import request from './api/request';
 
 const Login = ({ onLoginSuccess }: { onLoginSuccess: () => void }) => {
   const [loading, setLoading] = useState(false);
@@ -9,7 +9,7 @@ const Login = ({ onLoginSuccess }: { onLoginSuccess: () => void }) => {
   const onFinish = async (values: any) => {
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:3000/auth/login', values);
+      await request.post('/auth/login', values);
       const { access_token, user } = response.data;
       
       localStorage.setItem('token', access_token);
