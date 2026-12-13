@@ -186,4 +186,23 @@ export class LeadsController {
       data: { leadCount, oppCount, oppByStage },
     };
   }
+    // 新建商机（直接创建）
+  @Post('/opportunities')
+  async createOpp(@Body() body: any, @Req() req: any) {
+    const currentUserId = req.user.sub;
+    
+    // 默认填入必填项
+    const opp = this.oppRepo.create({
+      ...body,
+      projectBudget: body.projectBudget || 0,
+      probability: body.probability || 0,
+      hasCompetitor: body.hasCompetitor ?? false,
+      mainRisk: body.mainRisk || '待评估',
+      ownerId: body.ownerId || currentUserId,
+      creatorId: currentUserId,
+    });
+    
+    await this.oppRepo.save(opp);
+    return { message: '商机创建成功', data: opp };
+  }
 }

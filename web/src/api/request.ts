@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // 统一配置后端地址
 const request = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
+  baseURL: 'https://crm-backend-5g20.onrender.com', 
 });
 
 // 自动在每次请求头里带上 token

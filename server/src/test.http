@@ -1,57 +1,4 @@
-### 1. 注册一个管理员账号
-POST http://localhost:3000/auth/register
-Content-Type: application/json
-
-{
-  "username": "admin",
-  "password": "123456",
-  "realName": "张总",
-  "role": "top_leader"
-}
-
-### 2. 用刚才的账号登录
-POST http://localhost:3000/auth/login
-Content-Type: application/json
-
-{
-  "username": "admin",
-  "password": "123456"
-}
-### 3. 新建一条线索（需要 Token）
-POST http://localhost:3000/leads
-Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoidG9wX2xlYWRlciIsImlhdCI6MTc5NjY0OTM0OCwiZXhwIjoxNzk2NzM1NzQ4fQ.p2f-wLgO_eJXXBJ3OzT9Klq_uB_Q6gOAOzlNmXX1AC0
-
-{
-  "name": "测试公司 ERP 采购需求",
-  "customerName": "苏州某某科技有限公司",
-  "source": "网络推广",
-  "foundDate": "2026-12-07",
-  "demandDesc": "他们想要一套内部使用的 ERP 系统。",
-  "valueAssessment": "高价值，预算充足"
-}
-### 4. 获取线索列表
-GET http://localhost:3000/leads
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoidG9wX2xlYWRlciIsImlhdCI6MTc5NjY0OTM0OCwiZXhwIjoxNzk2NzM1NzQ4fQ.p2f-wLgO_eJXXBJ3OzT9Klq_uB_Q6gOAOzlNmXX1AC0
-
-### 把销售小李(id=2) 分配给部门领导老王(id=3)
-POST http://localhost:3000/auth/assign-manager
-Content-Type: application/json
-
-{
-  "userId": 2,
-  "managerId": 3
-}
-
-### 把部门领导老王(id=3) 分配给上级领导张总(id=1)
-POST http://localhost:3000/auth/assign-manager
-Content-Type: application/json
-
-{
-  "userId": 3,
-  "managerId": 1
-}
-### 注册云端管理员账号
+### 1. 注册最高管理员 张总
 POST https://crm-backend-5g20.onrender.com/auth/register
 Content-Type: application/json
 
@@ -60,4 +7,37 @@ Content-Type: application/json
   "password": "123456",
   "realName": "张总",
   "role": "top_leader"
+}
+
+### 2. 注册部门领导 王五
+POST https://crm-backend-5g20.onrender.com/auth/register
+Content-Type: application/json
+
+{
+  "username": "wangwu",
+  "password": "123456",
+  "realName": "王五",
+  "role": "dept_leader"
+}
+
+### 3. 注册部门领导 李四
+POST https://crm-backend-5g20.onrender.com/auth/register
+Content-Type: application/json
+
+{
+  "username": "lisi",
+  "password": "123456",
+  "realName": "李四",
+  "role": "dept_leader"
+}
+
+### 4. 注册普通销售 张三
+POST https://crm-backend-5g20.onrender.com/auth/register
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "123456",
+  "realName": "张三",
+  "role": "sales"
 }
