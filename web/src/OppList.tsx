@@ -33,7 +33,9 @@ const OppList = () => {
       setLoading(false);
     }
   };
-
+  const handleCreateStageChange = (value: string) => {
+    createForm.setFieldsValue({ probability: defaultProbs[value] || 0 });
+  };
   useEffect(() => {
     fetchOpps();
   }, []);
@@ -41,7 +43,7 @@ const OppList = () => {
     try {
       const values = await createForm.validateFields();
       setLoading(true);
-      await request.post('/leads/opportunities', values);
+      await request.post('/leads/opportunities', { ...values, projectType: '待定' });
       message.success('商机创建成功');
       setIsCreateModalOpen(false);
       createForm.resetFields();
@@ -180,7 +182,7 @@ const OppList = () => {
           <Row gutter={16}>
             <Col span={12}>
               <Form.Item name="stage" label="商机阶段" rules={[{ required: true }]} initialValue="初步接触">
-                <Select onChange={handleStageChange}>
+                <Select onChange={handleCreateStageChange}>
                   {['初步接触', '需求确认', '方案准备', '方案报价', '商务谈判', '合同审批'].map(s => <Select.Option key={s} value={s}>{s}</Select.Option>)}
                 </Select >
               </Form.Item>
