@@ -59,7 +59,7 @@ const OppList = () => {
     form.setFieldsValue(record);
     setIsModalOpen(true);
   };
-
+  
   const handleStageChange = (value: string) => {
     if (!editingOpp.probabilityIsManual) {
       form.setFieldsValue({ probability: defaultProbs[value] || 0 });
@@ -180,9 +180,9 @@ const OppList = () => {
           <Row gutter={16}>
             <Col span={12}>
               <Form.Item name="stage" label="商机阶段" rules={[{ required: true }]} initialValue="初步接触">
-                <Select>
+                <Select onChange={handleStageChange}>
                   {['初步接触', '需求确认', '方案准备', '方案报价', '商务谈判', '合同审批'].map(s => <Select.Option key={s} value={s}>{s}</Select.Option>)}
-                </Select>
+                </Select >
               </Form.Item>
             </Col>
             <Col span={12}>
