@@ -1,4 +1,4 @@
-import { Controller, Post, Body, UnauthorizedException } from '@nestjs/common';
+import { Controller, Post, Body, UnauthorizedException,Get } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../entities/user.entity.js';
@@ -59,5 +59,36 @@ export class AuthController {
     user.managerId = manager.id;
     await this.userRepo.save(user);
     return { message: '分配成功' };
+  }
+    // 获取所有员工列表
+  @Get('users')
+  async getAllUsers() {
+    // 排除密码字段，只返回基本信息
+    const users = await this.userRepo.find({
+      select: {
+        id: true,
+        username: true,
+        realName: true,
+        role: true,
+        managerId: true
+      },
+      order: { id: 'ASC' }
+    });
+    return { message: '获取成功', data: users };
+  }
+
+  // 创建一个新员工（等同于注册）
+  @Post('users')
+  async createUser(@Body() body: any) {
+    const hashedPassword = await bcrypt.hash(body.password || '123456', 10);
+    const user = this.userRepo.create({
+      username: body.username,
+      password: hashedPassword,
+      realName: body.realName,
+      role: body.role,
+      managerId: body.managerId || null,
+    });
+    await this.userRepo.save(user);
+    return { message: '员工创建成功', data: user };
   }
 }
