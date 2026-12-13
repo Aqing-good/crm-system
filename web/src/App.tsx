@@ -1,3 +1,4 @@
+import UserManage from './UserManage';
 import Stats from './Stats';
 import OppList from './OppList';
 import { useState } from 'react';
@@ -13,6 +14,7 @@ const items = [
   { key: '/leads', icon: <UserOutlined />, label: '线索管理' },
   { key: '/opportunities', icon: <LaptopOutlined />, label: '商机管理' },
   { key: '/statistics', icon: <NotificationOutlined />, label: '数据统计' },
+  { key: '/users', icon: <UserOutlined />, label: '员工管理' }, // 加这行
 ];
 
 // 这个组件包含了左侧菜单和右侧内容区
@@ -54,8 +56,9 @@ function MainLayout({ onLogout }: { onLogout: () => void }) {
             {/* 这里根据路径切换显示的内容 */}
             <Routes>
               <Route path="/leads" element={<LeadList />} />
-              <Route path="/opportunities" element={<OppList />} /> {/* 改这里 */}
+              <Route path="/opportunities" element={<OppList />} /> 
               <Route path="/statistics" element={<Stats />} />
+              <Route path="/users" element={<UserManage />} /> 
               <Route path="*" element={<div>请点击左侧菜单</div>} />
             </Routes>
           </Content>
